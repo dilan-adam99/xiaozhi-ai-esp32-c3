@@ -157,6 +157,8 @@ public:
                 display = new OledDisplay(panel_io, panel, 
                                           DISPLAY_WIDTH, DISPLAY_HEIGHT, 
                                           DISPLAY_MIRROR_X, DISPLAY_MIRROR_Y);
+                            display->SetChatMessage("system", "Created by\nFajri Adam\nXiaozhi mjl");
+            vTaskDelay(pdMS_TO_TICKS(3000));
                 break;
             }
             
