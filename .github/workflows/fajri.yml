@@ -1,23 +1,24 @@
-name: Build Fajri Adam 
-on: [workflow_dispatch, push]
+name: Build Fajri Adam
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
-    container: espressif/idf:v5.5
+    container:
+      image: espressif/idf:release-v5.5
     steps:
       - uses: actions/checkout@v4
-      - name: Build firmware
+      - name: Build
         shell: bash
         run: |
-          . $IDF_PATH/export.sh
-          idf.py set-target esp32c3
-          idf.py build
-          idf.py merge-bin -o fajri-merged.bin
-          ls -lh build/*.bin
+          source $IDF_PATH/export.sh
+          python scripts/release.py esp32c3-inmp441 --name fajri-adam
       - uses: actions/upload-artifact@v4
         with:
-          name: fajri-firmware
-          path: |
-            build/fajri-merged.bin
-            fajri-merged.bin
-          if-no-files-found: warn
+          name: fajri-adam-firmware
+          path: build/merged-binary.bin
+          if-no-files-found: error
